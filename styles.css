@@ -274,3 +274,35 @@ nav ul a.on{background:color-mix(in srgb,var(--gold) 28%,transparent)}
 @media(max-width:600px){.work{gap:14px}.wh{font-size:24px}}
 .p1{top:-14px;left:-24px}
 @media(max-width:600px){.p1{top:-10px;left:-4px}}
+
+/* Picture tiles, hero cards and post stacks (placeholders until the photo shoot) */
+.sitem{flex:none;width:250px;scroll-snap-align:start}
+.tile.pic{width:100%;padding:0;overflow:hidden;background:#fff;display:block}
+.tile.pic img{display:block;width:100%;height:100%;object-fit:cover}
+body[data-opt=m] .sitem:nth-child(odd) .tile{transform:rotate(-2deg)}
+body[data-opt=m] .sitem:nth-child(even) .tile{transform:rotate(2deg)}
+body[data-opt=m] .sitem .tile:hover{transform:rotate(0) translateY(-8px)}
+.scap{margin-top:16px;font-size:14.5px;color:var(--soft);line-height:1.45}
+.scap b{display:block;font:600 19px Lora,serif;color:var(--navy);margin-bottom:4px}
+.hcard{position:absolute;width:190px;height:auto;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.35);z-index:0;animation:bob 8s ease-in-out infinite}
+.hc1{left:2%;top:70px;transform:rotate(-9deg)}
+.hc2{right:0;bottom:30px;transform:rotate(8deg);animation-delay:-3s}
+.stage .phone{z-index:1}
+.stack{position:relative;min-height:420px}
+.stack img{position:absolute;width:56%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(11,37,69,.18);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.stack .s1{left:0;top:40px;transform:rotate(-7deg)}
+.stack .s2{left:22%;top:0;transform:rotate(1deg);z-index:2}
+.stack .s3{right:0;top:60px;transform:rotate(8deg)}
+.stack:hover .s1{transform:rotate(-10deg) translateX(-10px)}.stack:hover .s3{transform:rotate(11deg) translateX(10px)}
+.hstack{display:none}
+@media(min-width:1100px){
+ .pagehero .wrap{max-width:1180px}.pagehero .wrap>*{max-width:610px}
+ .hstack{display:block;position:absolute;right:max(5vw,40px);top:130px;width:400px;height:330px;z-index:1}
+ .hstack img{position:absolute;width:190px;height:auto;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.35);animation:bob 8s ease-in-out infinite}
+ .hstack .h1{left:0;top:40px;transform:rotate(-8deg)}
+ .hstack .h2{left:105px;top:0;z-index:2;animation-delay:-2.5s}
+ .hstack .h3{right:0;top:55px;transform:rotate(8deg);animation-delay:-5s}
+}
+@media(max-width:980px){.stack{min-height:0;height:min(92vw,440px);margin-top:10px}}
+@media(max-width:600px){.hcard{width:120px;border-radius:12px}.hc1{left:-4px;top:110px}.hc2{right:-4px;bottom:70px}.sitem{width:220px}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
