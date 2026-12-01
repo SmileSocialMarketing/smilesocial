@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smilesocialmarketing.ca/sitemap.xml
