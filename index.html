@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile Social Marketing</title>
+<meta name="description" content="Social media for clinics in Mississauga and the GTA. More new patients, less effort. Free social media audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:wght@500;600&display=swap">
+<style>
+/* VOICE warm and friendly studio for clinics, softer than before, with gentle motion
+   IDEA a clinic's feed come to life: floating posts, flowing waves, a moving ribbon of series names
+   PICTURE a phone with a fictional clinic post, softly floating among blobs and pinned notes
+   COLOUR navy #0B2545, gold #D4A944, cream; A adds peach and sage, B a deep navy-teal glow, C bright white with sticker colours
+   TYPE Lora 600 display + DM Sans text
+   LAYOUT hero text and phone side by side on laptop, stacked on phone; rounded bands joined by waves */
+:root{color-scheme:light;--navy:#0B2545;--gold:#D4A944;--teal:#2A7F7A;--cream:#FBF7F0;--ink:#0B2545;--soft:#4a5875;--card:#fff;--line:#eee4d3;--r:30px;--bg:#FBF7F0;--alt:#F5ECDF;--heroBg:#F7EADB;--heroInk:#0B2545;--heroSoft:#4a5875}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,100px);padding-inline:max(5vw,16px);position:relative}
+.logo{width:42px;height:42px;flex:none}
+nav{position:sticky;top:12px;z-index:20;margin:12px max(3vw,10px) 0}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px 12px 10px 16px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(11,37,69,.10)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;margin-right:auto}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;transition:background .2s}
+nav ul a:hover{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:999px;font:700 16px 'DM Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 24px rgba(212,169,68,.35)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:linear-gradient(135deg,#E2BC5E,#C99A2E);color:var(--navy)}
+.ghost{border-color:currentColor;color:inherit;background:transparent}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.hero{background:var(--heroBg);color:var(--heroInk);overflow:hidden;margin-top:-70px;padding-top:150px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,6vw,70px)}
+.lead{font-size:clamp(18px,1.6vw,21px);margin:22px 0 30px;color:var(--heroSoft);max-width:33em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.chips span{padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:700;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid color-mix(in srgb,var(--heroInk) 12%,transparent)}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#F2C98B;top:-80px;right:6%}
+.b2{width:360px;height:360px;background:#BFDCD5;bottom:-120px;right:30%;animation-delay:-5s}
+.b3{width:280px;height:280px;background:#F6D3C4;top:30%;left:-80px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.12)}}
+.stage{position:relative;min-height:560px;display:flex;justify-content:center;align-items:center}
+.phone{position:relative;width:286px;border-radius:46px;background:#0a0f19;padding:12px;box-shadow:0 40px 70px rgba(11,37,69,.28);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+.screen{border-radius:36px;background:#fff;color:#111;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:40px 16px 12px;font:700 13px 'DM Sans',sans-serif}
+.av{width:30px;height:30px;border-radius:50%;background:var(--teal)}
+.post{background:#EEF6F5;padding:22px 20px;aspect-ratio:1}
+.post small{font:700 11px 'DM Sans';letter-spacing:.08em;color:var(--teal)}
+.post h4{font:600 24px/1.12 Lora,serif;color:#123B3A;margin:8px 0 16px}
+.post ol{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14px;color:#123B3A}
+.post li{display:flex;gap:10px;align-items:center}
+.post li span{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.acts{display:flex;gap:12px;padding:12px 16px 4px}
+.acts i{width:20px;height:20px;border:2px solid #222;border-radius:50%}
+.cap{padding:2px 16px 20px;font-size:12.5px;line-height:1.45}
+.pin{position:absolute;background:#fff;color:var(--navy);border-radius:20px;padding:12px 16px;font-size:14.5px;font-weight:700;box-shadow:0 14px 30px rgba(11,37,69,.14);display:flex;gap:10px;align-items:center;max-width:220px;line-height:1.3;animation:float2 7s ease-in-out infinite;z-index:3}
+.pin b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.p1{top:40px;left:-6px}.p1 b{background:#FCEFD3}
+.p2{top:240px;right:-20px;animation-delay:-2s}.p2 b{background:#DDEFEA}
+.p3{bottom:40px;left:0;animation-delay:-4s}.p3 b{background:#FBE1D7}
+.sample{position:absolute;bottom:6px;right:6px;font-size:13px;opacity:.7}
+.wave{display:block;width:100%;height:70px;margin-top:-1px}
+.ticker{overflow:hidden;background:var(--navy);color:var(--cream);padding:16px 0;transform:rotate(-1.2deg);margin:-10px 0 0;position:relative;z-index:3;width:104%;left:-2%}
+.ticker div{display:flex;gap:40px;width:max-content;animation:slide 32s linear infinite;font:600 20px Lora,serif}
+.ticker span::after{content:"✦";color:var(--gold);margin-left:40px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.kicker{color:#9a7420;font-weight:700;font-size:16px;margin-bottom:10px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.head p{color:var(--soft);font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px rgba(11,37,69,.07);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 24px 44px rgba(11,37,69,.12)}
+.card p{color:var(--soft);font-size:16px}
+.card ul{margin:4px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15.5px;display:grid;gap:8px}
+.card li::before{content:"✓";color:var(--teal);font-weight:700;margin-right:10px}
+.icon{width:60px;height:60px;border-radius:20px;display:grid;place-items:center}
+.icon svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.i1{background:#FCEFD3}.i2{background:#DDEFEA}.i3{background:#FBE1D7}
+.alt{background:var(--alt)}
+.feed{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.tile{flex:none;width:250px;aspect-ratio:4/5;border-radius:26px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 28px rgba(11,37,69,.10);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.tile:hover{transform:translateY(-8px) rotate(1deg)}
+.tile small{font-weight:700;font-size:13px;opacity:.8}
+.tile h3{font-size:25px}
+.tile p{font-size:14.5px;opacity:.85}
+.t1{background:var(--navy);color:var(--cream)}.t2{background:#F2C98B;color:var(--navy)}.t3{background:#DDEFEA;color:#123B3A}.t4{background:#fff;color:var(--navy)}.t5{background:#F6D3C4;color:var(--navy)}.t6{background:#2A7F7A;color:#fff}
+.feedNav{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.round{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);box-shadow:0 6px 16px rgba(11,37,69,.12);font-size:20px;cursor:pointer;color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--card);border-radius:var(--r);padding:28px 24px;box-shadow:0 10px 30px rgba(11,37,69,.06);position:relative}
+.steps li::before{counter-increment:s;content:counter(s);width:46px;height:46px;border-radius:16px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:600 21px Lora,serif;margin-bottom:16px}
+.steps p{color:var(--soft);font-size:15.5px;margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.list{display:grid;gap:14px;margin-top:26px}
+.list div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);padding:16px;border-radius:22px}
+.list b{display:block;font-size:17.5px}
+.list span{color:var(--soft);font-size:15.5px}
+.tick{width:44px;height:44px;border-radius:14px;background:#FCEFD3;display:grid;place-items:center;font-weight:700;color:#9a7420}
+.quote{background:var(--navy);color:var(--cream);border-radius:36px;padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--gold);opacity:.18;right:-80px;bottom:-90px;filter:blur(10px)}
+.quote h3{font-size:clamp(26px,2.6vw,33px)}
+.quote p{color:#d0d7e4;margin-top:14px}
+.rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rules span{background:rgba(255,255,255,.1);border-radius:999px;padding:9px 16px;font-size:14.5px}
+details{background:var(--card);border-radius:24px;padding:4px 24px;margin-bottom:12px;box-shadow:0 6px 18px rgba(11,37,69,.05)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::after{content:"+";width:34px;height:34px;border-radius:50%;background:#FCEFD3;display:grid;place-items:center;font:600 22px Lora,serif;color:#9a7420;flex:none;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding-bottom:20px}
+.faq{max-width:820px}
+.contact{background:var(--navy);color:var(--cream);border-radius:48px 48px 0 0;overflow:hidden}
+.contact .split{align-items:start;position:relative;z-index:2}
+.contact .lead{color:#d0d7e4}
+.ways{display:grid;gap:12px}
+.ways a,.ways div{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.08);text-decoration:none}
+.ways .tick{background:rgba(212,169,68,.2);color:var(--gold)}
+.ways small{display:block;color:#aab4c6;font-size:13.5px}
+form{background:var(--cream);color:var(--navy);border-radius:32px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px 'DM Sans',sans-serif;padding:13px 16px;border-radius:16px;border:1.5px solid #e3d8c4;background:#fff;color:#0B2545;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#msg{font-size:15px;font-weight:700;color:var(--teal)}
+footer{background:#07182e;color:#aab4c6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--cream);margin:0}
+.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--navy);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.switch button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:700 14.5px 'DM Sans',sans-serif;background:transparent;color:var(--cream);cursor:pointer;white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.optnote{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:50;background:#fff;color:var(--navy);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.15);white-space:nowrap}
+
+/* Option B: flowing gradient */
+body[data-opt=b]{--bg:#F8F5EF;--alt:#EEF2F4;--heroInk:#F7F1E6;--heroSoft:#d4dbe8}
+body[data-opt=b] .hero{background:linear-gradient(160deg,#0B2545 0%,#12355c 55%,#1d5a63 100%)}
+body[data-opt=b] .b1{background:#D4A944;opacity:.45}
+body[data-opt=b] .b2{background:#2A7F7A;opacity:.6}
+body[data-opt=b] .b3{background:#3b6fb0;opacity:.45}
+body[data-opt=b] .chips span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+body[data-opt=b] .pin{background:rgba(11,37,69,.82);color:#fff;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22)}
+body[data-opt=b] .pin b{background:rgba(255,255,255,.2)!important}
+body[data-opt=b] .ghost{color:#F7F1E6}
+body[data-opt=b] .ticker{background:var(--gold);color:var(--navy);transform:none;margin:0}
+body[data-opt=b] .ticker span::after{color:var(--navy)}
+body[data-opt=b] .wave path{fill:#F8F5EF}
+body[data-opt=b] .card,body[data-opt=b] .steps li{background:linear-gradient(180deg,#fff,#fbf8f2)}
+body[data-opt=b] nav .wrap{background:rgba(11,37,69,.72);color:#F7F1E6}
+
+/* Option C: playful feed */
+body[data-opt=c]{--bg:#FFFFFF;--alt:#FFF6E6;--heroBg:#FFFFFF;--r:24px}
+body[data-opt=c] .blob{filter:none;opacity:1;border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:morph 12s ease-in-out infinite alternate}
+body[data-opt=c] .b1{background:#FCE7B8;width:380px;height:380px}
+body[data-opt=c] .b2{background:#D6EEE8;width:300px;height:300px}
+body[data-opt=c] .b3{background:#FBDCCF;width:220px;height:220px;top:auto;bottom:40px;left:4%}
+@keyframes morph{to{border-radius:58% 42% 38% 62%/55% 61% 39% 45%;transform:rotate(18deg)}}
+body[data-opt=c] .card:nth-child(1){transform:rotate(-1.5deg)}
+body[data-opt=c] .card:nth-child(2){transform:rotate(1deg);margin-top:24px}
+body[data-opt=c] .card:nth-child(3){transform:rotate(-.8deg)}
+body[data-opt=c] .card:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
+body[data-opt=c] .card,body[data-opt=c] .steps li,body[data-opt=c] details,body[data-opt=c] .list div{border:2px solid var(--navy);box-shadow:6px 6px 0 var(--navy)}
+body[data-opt=c] .pin{border:2px solid var(--navy);box-shadow:4px 4px 0 var(--navy)}
+body[data-opt=c] .btn.gold{background:var(--gold);border-color:var(--navy);box-shadow:4px 4px 0 var(--navy)}
+body[data-opt=c] .btn.gold:hover{box-shadow:6px 6px 0 var(--navy)}
+body[data-opt=c] .tile{border:2px solid var(--navy);box-shadow:5px 5px 0 var(--navy)}
+body[data-opt=c] .tile:nth-child(odd){transform:rotate(-2deg)}
+body[data-opt=c] .tile:nth-child(even){transform:rotate(2deg)}
+body[data-opt=c] .ticker{background:var(--gold);color:var(--navy);border-block:2px solid var(--navy)}
+body[data-opt=c] .ticker span::after{color:var(--navy)}
+body[data-opt=c] .wave path{fill:#FFFFFF}
+body[data-opt=c] .quote{border:2px solid var(--navy);box-shadow:8px 8px 0 var(--gold)}
+
+
+/* Mix: B hero + A body + C series tiles */
+body[data-opt=m]{--heroInk:#F7F1E6;--heroSoft:#d4dbe8}
+body[data-opt=m] .hero{background:linear-gradient(160deg,#0B2545 0%,#12355c 55%,#1d5a63 100%)}
+body[data-opt=m] .hero .b1{background:#D4A944;opacity:.45}
+body[data-opt=m] .hero .b2{background:#2A7F7A;opacity:.6}
+body[data-opt=m] .hero .b3{background:#3b6fb0;opacity:.45}
+body[data-opt=m] .chips span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+body[data-opt=m] .pin{background:rgba(11,37,69,.82);color:#fff;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22)}
+body[data-opt=m] .pin b{background:rgba(255,255,255,.2)!important}
+body[data-opt=m] .ghost{color:#F7F1E6}
+body[data-opt=m] .ticker{background:var(--gold);color:var(--navy);transform:none;margin:0;width:100%;left:0}
+body[data-opt=m] .ticker span::after{color:var(--navy)}
+body[data-opt=m] nav .logo,body[data-opt=m] footer .logo{border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+body[data-opt=m] nav .wrap{background:rgba(11,37,69,.72);color:#F7F1E6}
+body[data-opt=m] .tile{border:2px solid var(--navy);box-shadow:5px 5px 0 var(--navy)}
+body[data-opt=m] .tile:nth-child(odd){transform:rotate(-2deg)}
+body[data-opt=m] .tile:nth-child(even){transform:rotate(2deg)}
+body[data-opt=m] .tile:hover{transform:rotate(0) translateY(-8px)}
+body[data-opt=m] .contact .blob{border-radius:42% 58% 63% 37%/45% 41% 59% 55%;filter:blur(20px);animation:morph 12s ease-in-out infinite alternate}
+@media(max-width:980px){.hero .wrap,.split,.head{grid-template-columns:minmax(0,1fr)}.head{gap:14px}.grid3{grid-template-columns:minmax(0,1fr)}body[data-opt=c] .card:nth-child(2){margin-top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav ul{display:none}}
+@media(max-width:600px){.two,.steps{grid-template-columns:minmax(0,1fr)}.stage{min-height:520px}.pin{font-size:13px;max-width:170px;padding:10px 12px}.p2{right:-6px}.phone{width:250px}.switch button{padding:10px 12px;font-size:13.5px}.optnote{display:none}.ticker div{font-size:17px}.contact{border-radius:32px 32px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-opt="m">
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><svg class="logo" role="img" aria-label="Smile Social logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1524 1524"><circle cx="762" cy="762" r="760" fill="#0B2545"/><path d="M722.0 1142.5C761.0 1138.9 792.6 1132.2 823.5 1121.0C863.4 1106.5 888.4 1093.8 925.0 1069.4C977.2 1034.7 1022.5 987.8 1064.1 925.6C1097.5 875.4 1132.9 796.0 1152.9 726.0C1164.2 686.6 1177.6 625.4 1180.6 599.8C1181.0 596.6 1181.6 594.0 1182.1 594.0C1182.9 594.0 1193.7 606.5 1218.7 636.6C1226.6 646.1 1233.7 654.1 1234.6 654.4C1240.6 656.7 1247.0 652.8 1247.0 646.8C1247.0 642.8 1237.4 575.7 1221.0 465.0C1218.8 449.9 1216.7 435.5 1216.3 433.1C1215.4 426.9 1212.2 423.5 1207.4 423.6C1204.2 423.6 1198.9 426.4 1178.0 439.0C1153.3 453.8 1054.0 512.7 1027.3 528.4C1017.2 534.3 1013.9 536.7 1013.2 538.9C1011.8 542.8 1012.8 546.7 1015.8 549.0C1018.2 550.9 1020.0 551.0 1066.6 551.0C1107.9 551.0 1115.0 551.2 1115.0 552.4C1115.0 556.4 1109.3 582.1 1101.4 613.5C1073.7 723.8 1033.1 812.2 976.8 884.7C953.2 915.1 929.5 938.4 899.3 961.1C853.0 995.8 804.2 1017.7 749.4 1028.4C666.4 1044.5 581.5 1032.6 516.0 995.5C433.6 948.9 372.5 863.4 357.0 773.0C355.9 766.8 354.1 759.7 352.8 757.2C348.3 747.8 335.7 739.0 324.9 737.7C309.3 735.7 293.1 745.0 286.2 759.8C283.8 764.8 283.5 766.7 283.6 775.0C283.9 805.5 296.3 857.3 312.7 896.0C335.3 949.6 364.3 992.7 404.0 1031.8C468.5 1095.5 549.8 1133.2 640.5 1141.4C665.0 1143.7 664.6 1143.6 686.0 1143.8C697.0 1143.9 712.7 1143.3 722.0 1142.5ZM476.5 664.0C500.3 655.8 513.9 630.2 507.5 605.5C499.8 576.3 467.0 560.9 439.5 573.9C413.3 586.2 403.9 619.1 419.6 643.6C426.6 654.7 439.8 663.9 451.6 666.0C458.2 667.2 470.1 666.2 476.5 664.0ZM934.0 666.0C952.4 663.1 968.9 648.1 973.6 629.9C978.1 612.4 970.7 590.6 956.7 580.1C936.8 565.0 911.4 565.7 893.8 581.8C882.8 591.9 877.8 602.9 877.7 617.5C877.5 637.2 887.9 653.4 906.3 662.0C916.1 666.6 923.3 667.6 934.0 666.0Z" fill="#D4A944"/></svg><span>Smile Social</span></a>
+  <ul>
+   <li><a href="#services">Services</a></li>
+   <li><a href="#series">Our content</a></li>
+   <li><a href="#how">How it works</a></li>
+   <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn gold" href="#contact">DM AUDIT</a>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+ <div class="wrap">
+  <div>
+   <h1>More new patients, less effort.</h1>
+   <p class="lead">Smile Social runs social media for clinics in Mississauga and the GTA. We handle your social media so you can focus on patients.</p>
+   <div class="ctas">
+    <a class="btn gold" href="#contact">Get a free audit</a>
+    <a class="btn ghost" href="#services">See what we do</a>
+   </div>
+   <div class="chips"><span>Clinics only</span><span>Mississauga &amp; GTA</span><span>Done for you</span></div>
+  </div>
+  <div class="stage" aria-label="Example of a clinic Instagram post">
+   <div class="phone"><div class="screen">
+    <div class="ph"><div class="av"></div>mapleandmaindental</div>
+    <div class="post"><small>NEW PATIENTS</small><h4>Your first cleaning, step by step</h4>
+     <ol><li><span>1</span>Meet your hygienist</li><li><span>2</span>A quick check and chat</li><li><span>3</span>The cleaning itself</li><li><span>4</span>Your questions, answered</li></ol></div>
+    <div class="acts"><i></i><i></i><i style="border-radius:5px"></i></div>
+    <p class="cap"><b>mapleandmaindental</b> Nervous about your first visit? Here's exactly what happens.</p>
+   </div></div>
+   <div class="pin p1"><b>♡</b>Answers a real worry</div>
+   <div class="pin p2"><b>↗</b>Worth saving and sending</div>
+   <div class="pin p3"><b>☺</b>Shows people, not a price</div>
+   <div class="sample">Sample post, fictional clinic</div>
+  </div>
+ </div>
+</header>
+<div class="ticker" aria-hidden="true"><div><span>Fix My Feed</span><span>Front Desk Files</span><span>Patients Googled It</span><span>Meet the Team</span><span>What to Expect</span><span>Doctor Brand Lab</span><span>Caption Rescue</span><span>Fix My Feed</span><span>Front Desk Files</span><span>Patients Googled It</span><span>Meet the Team</span><span>What to Expect</span><span>Doctor Brand Lab</span><span>Caption Rescue</span></div></div>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="kicker">What we do</div><h2>Social media, done for you.</h2></div>
+   <p>Running a clinic is a full-time job. Your Instagram shouldn't be another one. Every plan starts with a free audit.</p>
+  </div>
+  <div class="grid3">
+   <article class="card"><div class="icon i1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 3 3-2 4 3"/></svg></div>
+    <h3>Clinic social media</h3><p>A monthly plan, designed posts, Reels and captions in your clinic's voice, posted for you.</p>
+    <ul><li>Content calendar and posting</li><li>Reels scripts and editing</li><li>Comment and message replies</li><li>A simple monthly report</li></ul></article>
+   <article class="card"><div class="icon i2"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+    <h3>Personal branding for doctors and dentists</h3><p>Grow your own reputation with practical health tips and a profile people recognize.</p>
+    <ul><li>Positioning and profile setup</li><li>Tip posts and short videos</li><li>Filming plans, 30 minutes a month</li><li>LinkedIn and Instagram</li></ul></article>
+   <article class="card"><div class="icon i3"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+    <h3>Local visibility</h3><p>Help nearby patients find you, and make sure what they find is accurate and inviting.</p>
+    <ul><li>Google Business Profile posts</li><li>Photos, services and hours kept current</li><li>Review reply help</li><li>Targeted Instagram and Facebook ads</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 40 C240 80 480 0 720 30 S1200 70 1440 20 V70 H0Z" fill="var(--alt)"/></svg>
+<section class="band alt" id="series" style="padding-top:40px">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="kicker">Our content</div><h2>Fresh content your patients look forward to.</h2></div>
+   <p>We build recurring series for each clinic, so your feed stays consistent and never feels repetitive. A few examples:</p>
+  </div>
+  <div class="feed" id="feed">
+   <div class="tile t1"><small>Series</small><div><h3>Fix My Feed</h3><p>A boring post, made over into one patients save.</p></div></div>
+   <div class="tile t2"><small>Series</small><div><h3>Front Desk Files</h3><p>Relatable moments from clinic life, made to be shared.</p></div></div>
+   <div class="tile t3"><small>Series</small><div><h3>Patients Googled It</h3><p>Real questions patients search, answered clearly.</p></div></div>
+   <div class="tile t4"><small>Series</small><div><h3>Meet the Team</h3><p>The faces behind the care, so first visits feel familiar.</p></div></div>
+   <div class="tile t5"><small>Series</small><div><h3>What to Expect</h3><p>Step-by-step visits that calm nervous patients.</p></div></div>
+   <div class="tile t6"><small>Series</small><div><h3>Doctor Brand Lab</h3><p>Simple tips and videos that build a doctor's own voice.</p></div></div>
+  </div>
+  <div class="feedNav"><button class="round" id="prev" aria-label="Previous">←</button><button class="round" id="next" aria-label="Next">→</button></div>
+ </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--alt)"><path d="M0 30 C300 0 520 70 760 40 S1180 0 1440 40 V70 H0Z" fill="var(--bg)"/></svg>
+
+<section class="band" id="how" style="padding-top:30px">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="kicker">How it works</div><h2>Four simple steps to a feed you're proud of.</h2></div>
+   <p>No jargon and no surprises. You approve everything before it goes live.</p>
+  </div>
+  <ol class="steps">
+   <li><h3>Free audit</h3><p>A 15-minute review of your Instagram and Google profile, with three quick wins.</p></li>
+   <li><h3>Your 90-day plan</h3><p>Goals, content themes and a posting rhythm built around your clinic.</p></li>
+   <li><h3>We create, you approve</h3><p>Posts, Reels and captions arrive ready. Nothing goes live without your yes.</p></li>
+   <li><h3>Monthly report</h3><p>New followers, messages and booking enquiries, and what we'll do next.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="why">
+ <div class="wrap split">
+  <div>
+   <div class="kicker">Why Smile Social</div>
+   <h2>Built for clinics, not everyone.</h2>
+   <div class="list">
+    <div><span class="tick">✓</span><p><b>Only clinics</b><span>Dental, medical, physio, chiropractic, aesthetic and other health clinics. We know your patients' questions and your front desk's day.</span></p></div>
+    <div><span class="tick">✓</span><p><b>Results-focused</b><span>Every post has a job: build trust, answer a question or bring in new patients.</span></p></div>
+    <div><span class="tick">✓</span><p><b>Local and reachable</b><span>Based in Mississauga. Happy to meet at your clinic.</span></p></div>
+   </div>
+  </div>
+  <div class="quote">
+   <h3>Content that respects your regulator's rules.</h3>
+   <p>In Ontario, health professionals are responsible for every ad about them, including posts an agency writes. We follow each regulator's advertising rules, such as the RCDSO's for dentists and the CPSO's for physicians, and check with you before publishing anything clinical.</p>
+   <div class="rules"><span>No patient testimonials</span><span>No "best" or comparisons</span><span>No discounts or incentives</span><span>No guarantees</span></div>
+   <p style="font-size:14px;color:#aab4c6">Your clinic always gives final approval. This is not legal advice.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap faq">
+  <div class="kicker">Questions</div>
+  <h2 style="margin-bottom:30px">Good to know.</h2>
+  <details><summary>Do I have to appear in videos?</summary><p>No. Many great clinic posts never show a face: the space, hands at work, text-led Reels and helpful guides. If you'd like a personal brand, we'll make filming quick and easy.</p></details>
+  <details><summary>How much time does it take from my team?</summary><p>About 30 minutes a month to approve content, plus a few photos or short clips. We handle planning, design, writing and posting.</p></details>
+  <details><summary>What does it cost?</summary><p>It depends on how much you'd like us to handle. After your free audit we'll suggest a plan with a clear monthly price, no surprises.</p></details>
+  <details><summary>Which platforms do you cover?</summary><p>Instagram and Facebook first, plus your Google Business Profile, and LinkedIn for doctors and dentists building a personal brand.</p></details>
+  <details><summary>Can you help a practice that's already full?</summary><p>Yes. For many practices the goal is clearer communication: hours, booking, seasonal clinics, fewer calls to the front desk, and recruiting staff.</p></details>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="blob b1" style="opacity:.25"></div>
+ <div class="wrap split">
+  <div>
+   <h2>Want a free review? DM AUDIT.</h2>
+   <p class="lead">Tell us about your clinic. We'll review your Instagram and Google profile and send three quick wins, free, with no obligation.</p>
+   <div class="ways">
+    <a href="https://instagram.com/smilesocial.ca"><span class="tick">IG</span><span>@smilesocial.ca<small>DM us the word AUDIT</small></span></a>
+    <div><span class="tick">@</span><span>hello@smilesocialmarketing.ca<small>Email us anytime</small></span></div>
+    <div><span class="tick">⌖</span><span>Mississauga, Ontario<small>Serving clinics across the GTA</small></span></div>
+   </div>
+  </div>
+  <form id="f" name="contact" method="POST" data-netlify="true">
+   <input type="hidden" name="form-name" value="contact">
+   <div class="two"><label for="n">Your name<input id="n" name="name" required autocomplete="name"></label><label for="c">Clinic name<input id="c" name="clinic" required></label></div>
+   <div class="two"><label for="e">Email<input id="e" name="email" type="email" required autocomplete="email"></label>
+    <label for="t">Clinic type<select id="t" name="type"><option>Dental clinic</option><option>Medical / family practice</option><option>Physiotherapy</option><option>Chiropractic</option><option>Aesthetic clinic</option><option>Individual doctor or dentist</option><option>Other health clinic</option></select></label></div>
+   <label for="h">Instagram handle (optional)<input id="h" name="instagram" placeholder="@yourclinic"></label>
+   <label for="m">What would you like help with?<textarea id="m" name="message"></textarea></label>
+   <button class="btn gold" type="submit">Request my free audit</button>
+   <p id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+<footer class="band" style="padding-block:30px">
+ <div class="wrap"><a class="brand" href="#top"><svg class="logo" role="img" aria-label="Smile Social logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1524 1524"><circle cx="762" cy="762" r="760" fill="#0B2545"/><path d="M722.0 1142.5C761.0 1138.9 792.6 1132.2 823.5 1121.0C863.4 1106.5 888.4 1093.8 925.0 1069.4C977.2 1034.7 1022.5 987.8 1064.1 925.6C1097.5 875.4 1132.9 796.0 1152.9 726.0C1164.2 686.6 1177.6 625.4 1180.6 599.8C1181.0 596.6 1181.6 594.0 1182.1 594.0C1182.9 594.0 1193.7 606.5 1218.7 636.6C1226.6 646.1 1233.7 654.1 1234.6 654.4C1240.6 656.7 1247.0 652.8 1247.0 646.8C1247.0 642.8 1237.4 575.7 1221.0 465.0C1218.8 449.9 1216.7 435.5 1216.3 433.1C1215.4 426.9 1212.2 423.5 1207.4 423.6C1204.2 423.6 1198.9 426.4 1178.0 439.0C1153.3 453.8 1054.0 512.7 1027.3 528.4C1017.2 534.3 1013.9 536.7 1013.2 538.9C1011.8 542.8 1012.8 546.7 1015.8 549.0C1018.2 550.9 1020.0 551.0 1066.6 551.0C1107.9 551.0 1115.0 551.2 1115.0 552.4C1115.0 556.4 1109.3 582.1 1101.4 613.5C1073.7 723.8 1033.1 812.2 976.8 884.7C953.2 915.1 929.5 938.4 899.3 961.1C853.0 995.8 804.2 1017.7 749.4 1028.4C666.4 1044.5 581.5 1032.6 516.0 995.5C433.6 948.9 372.5 863.4 357.0 773.0C355.9 766.8 354.1 759.7 352.8 757.2C348.3 747.8 335.7 739.0 324.9 737.7C309.3 735.7 293.1 745.0 286.2 759.8C283.8 764.8 283.5 766.7 283.6 775.0C283.9 805.5 296.3 857.3 312.7 896.0C335.3 949.6 364.3 992.7 404.0 1031.8C468.5 1095.5 549.8 1133.2 640.5 1141.4C665.0 1143.7 664.6 1143.6 686.0 1143.8C697.0 1143.9 712.7 1143.3 722.0 1142.5ZM476.5 664.0C500.3 655.8 513.9 630.2 507.5 605.5C499.8 576.3 467.0 560.9 439.5 573.9C413.3 586.2 403.9 619.1 419.6 643.6C426.6 654.7 439.8 663.9 451.6 666.0C458.2 667.2 470.1 666.2 476.5 664.0ZM934.0 666.0C952.4 663.1 968.9 648.1 973.6 629.9C978.1 612.4 970.7 590.6 956.7 580.1C936.8 565.0 911.4 565.7 893.8 581.8C882.8 591.9 877.8 602.9 877.7 617.5C877.5 637.2 887.9 653.4 906.3 662.0C916.1 666.6 923.3 667.6 934.0 666.0Z" fill="#D4A944"/></svg><span>Smile Social</span></a><span>Social media for clinics · Mississauga &amp; GTA</span><span>© 2026 Smile Social Marketing</span></div>
+</footer>
+
+<script>
+{
+ const feed=document.getElementById('feed');
+ const step=()=>feed.firstElementChild.getBoundingClientRect().width+20;
+ document.getElementById('next').addEventListener('click',()=>feed.scrollBy({left:step(),behavior:'smooth'}));
+ document.getElementById('prev').addEventListener('click',()=>feed.scrollBy({left:-step(),behavior:'smooth'}));
+ const f=document.getElementById('f'),msg=document.getElementById('msg');
+ f.addEventListener('submit',e=>{if(/smilesocialmarketing\.ca$/.test(location.hostname))return;e.preventDefault();msg.textContent='Thanks! This is a preview, so nothing was sent.'});
+}
+</script>
+</body>
+</html>
